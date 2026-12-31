@@ -7,14 +7,8 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 readonly ROOT
 source "${ROOT}/infra/edge/lib/operator-state.sh"
 
-pass() {
-  printf 'PASS | %s\n' "$1"
-}
-
-fail() {
-  printf 'FAIL | %s\n' "$1" >&2
-  exit 1
-}
+# shellcheck source=../../infra/edge/lib/log.sh
+source "${ROOT}/infra/edge/lib/log.sh"
 
 require_commands() {
   local command_name

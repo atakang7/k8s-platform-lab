@@ -7,10 +7,8 @@ readonly VAGRANT_INVENTORY="${ROOT}/.vagrant/provisioners/ansible/inventory/vagr
 
 TEMPORARY_DIRECTORY=''
 
-fail() {
-  printf 'FAIL | %s\n' "$1" >&2
-  exit 1
-}
+# shellcheck source=../../infra/edge/lib/log.sh
+source "${ROOT}/infra/edge/lib/log.sh"
 
 cleanup() {
   if [[ -n "${TEMPORARY_DIRECTORY}" ]]; then

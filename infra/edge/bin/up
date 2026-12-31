@@ -10,14 +10,8 @@ source "${ROOT}/infra/edge/versions.env"
 source "${ROOT}/infra/edge/lib/operator-state.sh"
 source "${ROOT}/infra/edge/lib/sudo.sh"
 
-fail() {
-  printf 'FAIL | %s\n' "$1" >&2
-  exit 1
-}
-
-phase() {
-  printf 'WAIT | %s\n' "$1"
-}
+# shellcheck source=../lib/log.sh
+source "${ROOT}/infra/edge/lib/log.sh"
 
 reconcile_host_foundation() {
   phase 'reconciling host Vault, CA, and edge prerequisites'

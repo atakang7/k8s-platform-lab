@@ -12,18 +12,8 @@ source "${ROOT}/infra/edge/config.env"
 readonly HOST="observability.${DNS_ZONE}"
 readonly ELASTICSEARCH='/api/v1/namespaces/observability/services/http:logs-es-http:9200/proxy'
 
-fail() {
-  printf 'FAIL | %s\n' "$1" >&2
-  exit 1
-}
-
-phase() {
-  printf 'WAIT | %s\n' "$1"
-}
-
-pass() {
-  printf 'PASS | %s\n' "$1"
-}
+# shellcheck source=../../../infra/edge/lib/log.sh
+source "${ROOT}/infra/edge/lib/log.sh"
 
 # On any failure, show what the namespace looks like before exiting.
 show_namespace_state() {

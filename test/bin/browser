@@ -11,14 +11,8 @@ readonly PROFILE="${HOME}/snap/firefox/common/lab-test"
 readonly VM=ubuntu@192.168.150.10
 readonly SSH=(ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR)
 
-fail() {
-  printf 'FAIL | %s\n' "$1" >&2
-  exit 1
-}
-
-phase() {
-  printf 'WAIT | %s\n' "$1"
-}
+# shellcheck source=../../infra/edge/lib/log.sh
+source "${ROOT}/infra/edge/lib/log.sh"
 
 check_tools() {
   command -v firefox >/dev/null || fail 'firefox is missing'

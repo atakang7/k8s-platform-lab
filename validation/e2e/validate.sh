@@ -22,18 +22,8 @@ readonly OBSERVABILITY_HOST="observability.${DNS_ZONE}"
 NAMESPACE=''
 APPLICATION_HOST=''
 
-fail() {
-  printf 'FAIL | %s\n' "$1" >&2
-  exit 1
-}
-
-phase() {
-  printf 'WAIT | %s\n' "$1"
-}
-
-pass() {
-  printf 'PASS | %s\n' "$1"
-}
+# shellcheck source=../../infra/edge/lib/log.sh
+source "${ROOT}/infra/edge/lib/log.sh"
 
 # ---- Host half ----
 

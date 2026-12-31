@@ -13,14 +13,8 @@ readonly ROOT
 # shellcheck source=../../infra/edge/config.env
 source "${ROOT}/infra/edge/config.env"
 
-fail() {
-  printf 'FAIL | %s\n' "$1" >&2
-  exit 1
-}
-
-pass() {
-  printf 'PASS | %s\n' "$1"
-}
+# shellcheck source=../../infra/edge/lib/log.sh
+source "${ROOT}/infra/edge/lib/log.sh"
 
 check_ready_nodes() {
   local ready
