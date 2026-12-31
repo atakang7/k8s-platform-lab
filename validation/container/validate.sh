@@ -9,14 +9,8 @@ readonly IMAGE=sample-java-app:container-validation
 readonly CONTAINER=sample-java-app-container-validation
 readonly URL=http://127.0.0.1:19001
 
-pass() {
-  printf 'PASS | %s\n' "$1"
-}
-
-fail() {
-  printf 'FAIL | %s\n' "$1" >&2
-  exit 1
-}
+# shellcheck source=../../infra/edge/lib/log.sh
+source "${ROOT}/infra/edge/lib/log.sh"
 
 remove_container() {
   docker rm --force "${CONTAINER}" >/dev/null 2>&1 || true

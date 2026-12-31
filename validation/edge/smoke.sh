@@ -7,10 +7,8 @@ source "${ROOT}/infra/edge/config.env"
 
 export VAULT_ADDR=https://127.0.0.1:8200
 
-fail() {
-  printf 'FAIL | %s\n' "$1" >&2
-  exit 1
-}
+# shellcheck source=../../infra/edge/lib/log.sh
+source "${ROOT}/infra/edge/lib/log.sh"
 
 check_vault() {
   vault status -format=json |

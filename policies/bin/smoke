@@ -11,18 +11,8 @@ readonly ROOT
 readonly SMOKE_MANIFESTS="${ROOT}/policies/resource-requests-webhook/smoke"
 readonly DENIAL='must specify non-zero CPU and memory requests'
 
-fail() {
-  printf 'FAIL | %s\n' "$1" >&2
-  exit 1
-}
-
-phase() {
-  printf 'WAIT | %s\n' "$1"
-}
-
-pass() {
-  printf 'PASS | %s\n' "$1"
-}
+# shellcheck source=../../infra/edge/lib/log.sh
+source "${ROOT}/infra/edge/lib/log.sh"
 
 check_webhook_running() {
   phase 'checking that the webhook is running'
